@@ -113,7 +113,10 @@ namespace EsStazioneMeteo
         {
             return $"Stazione {numeroStazione} | Giorno: {giorno} \n" +
                    $"Barometro: {barometro} hPa \n" +
-                   $"Temperature: 00:00 = {temp00} °C  06:00 = {temp06}°C  12:00 = {temp12}°C  18:00 = {temp18}°C \n" +
+                   $"Temperature: 00:00 = {temp00} °C\n"+
+                   $"06:00 = {temp06}°C\n"+ 
+                   $"12:00 = {temp12}°C\n" +
+                   $"18:00 = {temp18}°C \n" +
                    $"Pioggia: {pluviometro} mm\n " +
                    $"Umidità: {igrometro}% \n" +
                    $"Vento: {anemometro} km/h";
@@ -123,19 +126,19 @@ namespace EsStazioneMeteo
             string pioggia;
             if (Piovuto())
             {
-                 pioggia = "Si ha piovuto";
+                 pioggia = "Si, ha piovuto";
             }
             else
             {
-                 pioggia = "No non ha piovuto";
+                 pioggia = "No, non ha piovuto";
             }
             return $"---REPORT STAZIONE {numeroStazione} | GIORNO: {giorno}----\n" +
                    $"Barometro: {barometro} hPa \n" +
                    $"Temperatura 00:00 = {temp00} °C\n" +
-                   $"Temperatura 06:00 = {temp06}°C\n " +
+                   $"Temperatura 06:00 = {temp06}°C\n" +
                    $"Temperatura 12:00 = {temp12}°C\n" +
                    $"Temperatura 18:00 = {temp18}°C\n" +
-                   $"Pioggia: {pluviometro} mm\n " +
+                   $"Pioggia: {pluviometro} mm\n" +
                    $"Umidità: {igrometro}% \n" +
                    $"Vento: {anemometro} km/h\n" +
                    $"Ha piovuto? {pioggia}\n";

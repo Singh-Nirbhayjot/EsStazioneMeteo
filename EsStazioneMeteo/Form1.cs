@@ -53,7 +53,7 @@ namespace EsStazioneMeteo
                 MessageBox.Show("Errore.Inserisci una quantità di pioggia valida");
                 return;
             }
-            if (string.IsNullOrEmpty(txtIgrometro.Text) || !double.TryParse(txtIgrometro.Text, out double umidità) || umidità <= 0)
+            if (string.IsNullOrEmpty(txtIgrometro.Text) || !double.TryParse(txtIgrometro.Text, out double umidità) || umidità < 0 || umidità > 100)
             {
                 MessageBox.Show("Errore.Inserisci una misura di umidità valida");
                 return;
@@ -97,8 +97,8 @@ namespace EsStazioneMeteo
                 MessageBox.Show("Nessun dato da resettare");
                 return;
             }
-            giorno++;
-            stazione = new StazioneMeteo(0, 0, 0, 0, 0, 0, 0, 0, 0, giorno);
+            stazione.Reset();
+            giorno = stazione.Giorno;
             lblGiorno.Text = "Giorno: " + giorno;
             lstDati.Items.Clear();
             PulisciCampi();
